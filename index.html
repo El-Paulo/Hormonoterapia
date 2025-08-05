@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OncoTech - Generador de Guía para Terapia Endócrina</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Arial', sans-serif; }
+        .logo-container { max-width: 200px; height: auto; }
+        .logo-container img { width: 100%; height: auto; object-fit: contain; }
+        .selected { background-color: #dbeafe; border-color: #3b82f6; }
+        .hidden { display: none !important; }
+        @media print {
+            body { -webkit-print-color-adjust: exact; }
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b-2 border-blue-600 no-print">
+        <div class="max-w-6xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="logo-container">
+                    <img src="https://www.jotform.com/uploads/jeanp27/form_files/Logo%20fondo%20transparente%20chafa.6168d52a396af9.64329032.png" alt="OncoTech" class="h-16">
+                </div>
+                <div class="text-right">
+                    <h1 class="text-2xl font-bold text-gray-800">OncoTech</h1>
+                    <p class="text-sm text-gray-600">Exclusivo para uso por un profesional en oncología</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        <!-- Generator Section -->
+        <div id="generatorSection" class="no-print">
+            <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">
+                    <i class="fas fa-file-medical text-blue-600 mr-3"></i>
+                    Generador de guía para el paciente que recibirá terapia endócrina
+                </h2>
+
+                <!-- Instructions -->
+                <div class="bg-blue-50 border-l-4 border-blue-400 p-6 mb-8">
+                    <h3 class="text-lg font-semibold text-blue-800 mb-4">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        Cómo usar este generador
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-4 text-sm">
+                        <div class="space-y-3">
+                            <div class="flex items-start">
+                                <span class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3 mt-0.5">1</span>
+                                <span>Ingrese el nombre completo de la paciente para personalizar la guía</span>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3 mt-0.5">2</span>
+                                <span>Seleccione la combinación exacta de inhibidor de aromatasa y agonista LHRH</span>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-start">
+                                <span class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3 mt-0.5">3</span>
+                                <span>Presione "Generar Guía" para crear la guía personalizada</span>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-3 mt-0.5">4</span>
+                                <span>Use los botones de descarga o compartir para entregar la guía a su paciente</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 p-3 bg-green-50 border border-green-200 rounded">
+                        <p class="text-green-800 text-sm">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            <strong>Ventaja:</strong> La paciente recibirá una guía completamente personalizada, lista para usar, sin necesidad de configurar nada adicional.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="space-y-6">
+                    <div>
+                        <label for="patientName" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-user text-blue-600 mr-2"></i>
+                            Nombre completo de la paciente
+                        </label>
+                        <input type="text" 
+                               id="patientName" 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                               placeholder="Ej: María González López"
+                               required>
+                    </div>
+
+                    <div>
+                        <label for="treatmentSelection" class="block text-sm font-medium text-gray-700 mb-2">
+                            <i class="fas fa-pills text-blue-600 mr-2"></i>
+                            Seleccione el tratamiento
+                        </label>
+                        <select id="treatmentSelection" 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                required>
+                            <option value="">-- Seleccione la combinación de tratamiento --</option>
+                            <optgroup label="Anastrozol + Agonista LHRH">
+                                <option value="anastrozol_goserelina_trimestral">Anastrozol + Goserelina (trimestral)</option>
+                                <option value="anastrozol_leuprorelina_trimestral">Anastrozol + Leuprorelina (trimestral)</option>
+                                <option value="anastrozol_leuprorelina_semestral">Anastrozol + Leuprorelina (semestral)</option>
+                            </optgroup>
+                            <optgroup label="Letrozol + Agonista LHRH">
+                                <option value="letrozol_goserelina_trimestral">Letrozol + Goserelina (trimestral)</option>
+                                <option value="letrozol_leuprorelina_trimestral">Letrozol + Leuprorelina (trimestral)</option>
+                                <option value="letrozol_leuprorelina_semestral">Letrozol + Leuprorelina (semestral)</option>
+                            </optgroup>
+                            <optgroup label="Exemestano + Agonista LHRH">
+                                <option value="exemestano_goserelina_trimestral">Exemestano + Goserelina (trimestral)</option>
+                                <option value="exemestano_leuprorelina_trimestral">Exemestano + Leuprorelina (trimestral)</option>
+                                <option value="exemestano_leuprorelina_semestral">Exemestano + Leuprorelina (semestral)</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="text-center">
+                        <button onclick="generateGuide()" 
+                                class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg transition duration-300 shadow-lg">
+                            <i class="fas fa-file-medical-alt mr-2"></i>
+                            Generar Guía Personalizada
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Guide Preview Section -->
+        <div id="guidePreview" class="hidden">
+            <div class="bg-white rounded-lg shadow-lg">
+                <!-- Action Buttons -->
+                <div class="bg-gray-50 px-6 py-4 rounded-t-lg border-b no-print">
+                    <div class="flex flex-wrap gap-3 justify-between items-center">
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="downloadHTML()" 
+                                    class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition duration-300">
+                                <i class="fas fa-download mr-2"></i>Descargar HTML
+                            </button>
+                            <button onclick="shareWhatsApp()" 
+                                    class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition duration-300">
+                                <i class="fab fa-whatsapp mr-2"></i>WhatsApp
+                            </button>
+                            <button onclick="shareEmail()" 
+                                    class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300">
+                                <i class="fas fa-envelope mr-2"></i>Email
+                            </button>
+                        </div>
+                        <button onclick="backToGenerator()" 
+                                class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition duration-300">
+                            <i class="fas fa-arrow-left mr-2"></i>Volver
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Guide Content -->
+                <div id="guideContent" class="p-8">
+                    <!-- Content will be generated here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6 mt-12">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center space-y-2">
+                <p>&copy; 2025 OncoTech - Guías para el paciente que recibirá terapia endócrina v1.0</p><p class="text-sm text-gray-300">Publicado: 5 de agosto de 2025. Revisado por: Dr. Paulo Ceja</p><p class="text-sm"><i class="fas fa-phone mr-2"></i>Contacto: (612) 129-7171</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentPatientName = '';
+        let currentTreatment = '';
+        let generatedHTML = '';
+
+        const treatments = {
+            anastrozol: {
+                name: 'Anastrozol',
+                dosage: 'una vez al día a la misma hora',
+                timing: 'preferiblemente por la mañana',
+                food: 'puede tomarse con o sin alimentos'
+            },
+            letrozol: {
+                name: 'Letrozol',
+                dosage: 'una vez al día a la misma hora',
+                timing: 'preferiblemente por la mañana',
+                food: 'puede tomarse con o sin alimentos'
+            },
+            exemestano: {
+                name: 'Exemestano',
+                dosage: 'una vez al día a la misma hora',
+                timing: 'preferiblemente después de una comida',
+                food: 'se recomienda tomar después de las comidas'
+            },
+            goserelina_trimestral: {
+                name: 'Goserelina',
+                frequency: 'cada 3 meses (trimestral)',
+                administration: 'inyección subcutánea aplicada por personal médico'
+            },
+            leuprorelina_trimestral: {
+                name: 'Leuprorelina',
+                frequency: 'cada 3 meses (trimestral)',
+                administration: 'inyección intramuscular aplicada por personal médico'
+            },
+            leuprorelina_semestral: {
+                name: 'Leuprorelina',
+                frequency: 'cada 6 meses (semestral)',
+                administration: 'inyección intramuscular aplicada por personal médico'
+            }
+        };
+// Función para leer parámetros URL
+function getURLParameters() {
+    const urlParams = new URLSearchParams(window.location.search);
+    return {
+        nombre: urlParams.get('nombre') || '',
+        tratamiento: urlParams.get('tratamiento') || ''
+    };
+}
+
+// Función para prellenar campos
+function fillFormFromURL() {
+    const params = getURLParameters();
+    if (params.nombre) {
+        document.getElementById('patientName').value = params.nombre;
+    }
+    if (params.tratamiento) {
+        document.getElementById('treatmentSelection').value = params.tratamiento;
+    }
+}
+
+        function generateGuide() {
+            const patientName = document.getElementById('patientName').value.trim();
+            const treatment = document.getElementById('treatmentSelection').value;
+
+            if (!patientName) {
+                alert('Por favor, ingrese el nombre de la paciente.');
+                return;
+            }
+
+            if (!treatment) {
+                alert('Por favor, seleccione el tratamiento.');
+                return;
+            }
+
+            currentPatientName = patientName;
+            currentTreatment = treatment;
+
+            const guideContent = createGuideContent(patientName, treatment);
+            document.getElementById('guideContent').innerHTML = guideContent;
+
+            generatedHTML = createCompleteHTML(patientName, treatment);
+
+            document.getElementById('generatorSection').classList.add('hidden');
+            document.getElementById('guidePreview').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function createGuideContent(patientName, treatment) {
+            const parts = treatment.split('_');
+            const inhibitorKey = parts[0];
+            const agonistKey = parts[1] + '_' + parts[2];
+            
+            const inhibitor = treatments[inhibitorKey];
+            const agonist = treatments[agonistKey];
+
+            return '<div class="max-w-4xl mx-auto">' +
+                '<div class="text-center mb-8">' +
+                '<div class="logo-container mx-auto mb-4">' +
+                '<img src="https://www.jotform.com/uploads/jeanp27/form_files/Logo%20fondo%20transparente%20chafa.6168d52a396af9.64329032.png" alt="OncoTech" class="h-16 mx-auto">' +
+                '</div>' +
+                '<h1 class="text-3xl font-bold text-gray-800 mb-2">Guía de Tratamiento Hormonal</h1>' +
+                '<h2 class="text-xl text-blue-600 mb-4">Personalizada para: ' + patientName + '</h2>' +
+                '<div class="bg-blue-50 border border-blue-200 rounded-lg p-4 inline-block">' +
+                '<p class="text-lg font-semibold text-blue-800">' +
+                '<i class="fas fa-pills mr-2"></i>Tratamiento: ' + inhibitor.name + ' + ' + agonist.name +
+                '</p>' +
+                '</div>' +
+                '</div>' +
+
+                '<div class="space-y-8">' +
+                '<section class="bg-blue-50 rounded-lg p-6">' +
+                '<h3 class="text-2xl font-bold text-blue-800 mb-4">' +
+                '<i class="fas fa-question-circle mr-2"></i>¿Por qué recibe este tratamiento?' +
+                '</h3>' +
+                '<div class="prose max-w-none">' +
+                '<p class="text-gray-700 leading-relaxed mb-4">' +
+                'Estimada ' + patientName + ', este tratamiento se llama <strong>terapia hormonal adyuvante</strong> y está diseñado específicamente para reducir el riesgo de que el cáncer de mama regrese.' +
+                '</p>' +
+                '<div class="bg-white rounded-lg p-4 mb-4">' +
+                '<h4 class="font-semibold text-gray-800 mb-2">¿Cómo funciona su tratamiento?</h4>' +
+                '<ul class="space-y-2 text-gray-700">' +
+                '<li><strong>' + inhibitor.name + '</strong>: Bloquea la producción de estrógenos en el cuerpo</li>' +
+                '<li><strong>' + agonist.name + '</strong>: Suprime la función ovárica temporalmente</li>' +
+                '<li><strong>Combinación</strong>: Reduce drásticamente los niveles de estrógenos que podrían estimular células cancerosas</li>' +
+                '</ul>' +
+                '</div>' +
+                '<p class="text-gray-700 leading-relaxed">' +
+                'Esta combinación ha demostrado ser muy efectiva para prevenir la recurrencia del cáncer de mama en mujeres premenopáusicas con tumores hormonodependientes.' +
+                '</p>' +
+                '</div>' +
+                '</section>' +
+
+                '<section class="bg-green-50 rounded-lg p-6">' +
+                '<h3 class="text-2xl font-bold text-green-800 mb-4">' +
+                '<i class="fas fa-pills mr-2"></i>Cómo tomar sus medicamentos' +
+                '</h3>' +
+                '<div class="grid md:grid-cols-2 gap-6">' +
+                '<div class="bg-white rounded-lg p-4">' +
+                '<h4 class="font-semibold text-green-800 mb-3">' +
+                '<i class="fas fa-tablet-alt mr-2"></i>' + inhibitor.name + ' (tableta oral)' +
+                '</h4>' +
+                '<ul class="space-y-2 text-gray-700">' +
+                '<li><strong>Dosis:</strong> ' + inhibitor.dosage + '</li>' +
+                '<li><strong>Horario:</strong> ' + inhibitor.timing + '</li>' +
+                '<li><strong>Con alimentos:</strong> ' + inhibitor.food + '</li>' +
+                '<li><strong>Consistencia:</strong> Trate de tomar siempre a la misma hora</li>' +
+                '</ul>' +
+                '</div>' +
+                '<div class="bg-white rounded-lg p-4">' +
+                '<h4 class="font-semibold text-green-800 mb-3">' +
+                '<i class="fas fa-syringe mr-2"></i>' + agonist.name + ' (inyección)' +
+                '</h4>' +
+                '<ul class="space-y-2 text-gray-700">' +
+                '<li><strong>Frecuencia:</strong> ' + agonist.frequency + '</li>' +
+                '<li><strong>Aplicación:</strong> ' + agonist.administration + '</li>' +
+                '<li><strong>Lugar:</strong> En la clínica u hospital</li>' +
+                '<li><strong>Recordatorio:</strong> Mantenga un calendario de citas</li>' +
+                '</ul>' +
+                '</div>' +
+                '</div>' +
+                '</section>' +
+
+                '<section class="bg-yellow-50 rounded-lg p-6">' +
+                '<h3 class="text-2xl font-bold text-yellow-800 mb-4">' +
+                '<i class="fas fa-exclamation-triangle mr-2"></i>¿Qué pasa si olvido una dosis?' +
+                '</h3>' +
+                '<div class="bg-white rounded-lg p-4">' +
+                '<h4 class="font-semibold text-yellow-800 mb-3">Para ' + inhibitor.name + ':</h4>' +
+                '<ul class="space-y-2 text-gray-700">' +
+                '<li><strong>Si lo recuerda el mismo día:</strong> Tómela tan pronto como sea posible</li>' +
+                '<li><strong>Si ya pasó más de un día:</strong> NO tome doble dosis, continúe con el horario normal</li>' +
+                '<li><strong>Si olvida frecuentemente:</strong> Use alarmas o recordatorios en su teléfono</li>' +
+                '<li><strong>Importante:</strong> Nunca suspenda el tratamiento sin consultar con su médico</li>' +
+                '</ul>' +
+                '</div>' +
+                '<div class="bg-orange-100 border border-orange-200 rounded-lg p-3 mt-4">' +
+                '<p class="text-orange-800">' +
+                '<strong>Inyecciones:</strong> Si no puede asistir a su cita programada, reprograme lo antes posible. No deje pasar más de una semana de la fecha prevista.' +
+                '</p>' +
+                '</div>' +
+                '</section>' +
+
+                '<section class="bg-purple-50 rounded-lg p-6">' +
+                '<h3 class="text-2xl font-bold text-purple-800 mb-4">' +
+                '<i class="fas fa-thermometer-half mr-2"></i>Efectos secundarios que puede experimentar' +
+                '</h3>' +
+                '<p class="text-gray-700 mb-4">Estos efectos son normales y manejables. No todos los pacientes los experimentan:</p>' +
+                '<div class="grid md:grid-cols-2 gap-4">' +
+                '<div class="bg-white rounded-lg p-4">' +
+                '<h4 class="font-semibold text-purple-800 mb-3">Efectos más comunes:</h4>' +
+                '<ul class="space-y-1 text-gray-700">' +
+                '<li>• Sofocos y sudores nocturnos</li>' +
+                '<li>• Fatiga o cansancio</li>' +
+                '<li>• Sequedad vaginal</li>' +
+                '<li>• Cambios en el estado de ánimo</li>' +
+                '<li>• Dolor articular leve</li>' +
+                '<li>• Dolor de cabeza ocasional</li>' +
+                '</ul>' +
+                '</div>' +
+                '<div class="bg-white rounded-lg p-4">' +
+                '<h4 class="font-semibold text-purple-800 mb-3">Consejos para el manejo:</h4>' +
+                '<ul class="space-y-1 text-gray-700">' +
+                '<li>• Use ropa ligera y de algodón</li>' +
+                '<li>• Mantenga hidratación adecuada</li>' +
+                '<li>• Ejercicio regular moderado</li>' +
+                '<li>• Técnicas de relajación</li>' +
+                '<li>• Lubricantes vaginales si es necesario</li>' +
+                '<li>• Comente cualquier molestia con su médico</li>' +
+                '</ul>' +
+                '</div>' +
+                '</div>' +
+                '</section>' +
+
+                '<section class="bg-red-50 rounded-lg p-6">' +
+                '<h3 class="text-2xl font-bold text-red-800 mb-4">' +
+                '<i class="fas fa-bone mr-2"></i>Cuidado de sus huesos (¡Muy importante!)' +
+                '</h3>' +
+                '<div class="bg-white rounded-lg p-4 mb-4">' +
+                '<p class="text-gray-700 mb-3">' +
+                'El tratamiento hormonal puede debilitar los huesos con el tiempo. Por esto es fundamental:' +
+                '</p>' +
+                '<div class="grid md:grid-cols-2 gap-4">' +
+                '<div>' +
+                '<h4 class="font-semibold text-red-800 mb-2">Densitometría ósea:</h4>' +
+                '<ul class="space-y-1 text-gray-700">' +
+                '<li>• <strong>Basal:</strong> Antes de iniciar tratamiento</li>' +
+                '<li>• <strong>Seguimiento:</strong> Cada 12 meses</li>' +
+                '<li>• <strong>Propósito:</strong> Detectar osteopenia u osteoporosis temprano</li>' +
+                '</ul>' +
+                '</div>' +
+                '<div>' +
+                '<h4 class="font-semibold text-red-800 mb-2">Medidas preventivas:</h4>' +
+                '<ul class="space-y-1 text-gray-700">' +
+                '<li>• Calcio: 1200-1500 mg/día</li>' +
+                '<li>• Vitamina D: 800-1000 UI/día</li>' +
+                '<li>• Ejercicio con peso</li>' +
+                '<li>• Evitar tabaco y alcohol excesivo</li>' +
+                '</ul>' +
+                '</div>' +
+                '</div>' +
+                '</div>' +
+                '<div class="bg-orange-100 border border-orange-200 rounded-lg p-3">' +
+                '<p class="text-orange-800">' +
+                '<strong>Nota:</strong> Si se detecta pérdida ósea significativa, su médico puede prescribir medicamentos adicionales para proteger sus huesos.' +
+                '</p>' +
+                '</div>' +
+                '</section>' +
+
+                '<section class="bg-indigo-50 rounded-lg p-6">' +
+                '<h3 class="text-2xl font-bold text-indigo-800 mb-4">' +
+                '<i class="fas fa-calendar-alt mr-2"></i>Duración del tratamiento y seguimiento' +
+                '</h3>' +
+                '<div class="bg-white rounded-lg p-4 mb-4">' +
+                '<div class="grid md:grid-cols-2 gap-6">' +
+                '<div>' +
+                '<h4 class="font-semibold text-indigo-800 mb-3">Duración típica:</h4>' +
+                '<ul class="space-y-2 text-gray-700">' +
+                '<li><strong>Tratamiento estándar:</strong> 5 años</li>' +
+                '<li><strong>Casos seleccionados:</strong> Hasta 10 años</li>' +
+                '<li><strong>Su caso específico:</strong> Su médico le informará la duración recomendada</li>' +
+                '</ul>' +
+                '</div>' +
+                '<div>' +
+                '<h4 class="font-semibold text-indigo-800 mb-3">Seguimiento médico:</h4>' +
+                '<ul class="space-y-2 text-gray-700">' +
+                '<li><strong>Primeros 6 meses:</strong> Cada 3 meses</li>' +
+                '<li><strong>Después:</strong> Cada 6 meses</li>' +
+                '<li><strong>Densitometría:</strong> Anual</li>' +
+                '<li><strong>Evaluación general:</strong> Según indicación médica</li>' +
+                '</ul>' +
+                '</div>' +
+                '</div>' +
+                '</div>' +
+                '<div class="bg-blue-100 border border-blue-200 rounded-lg p-3">' +
+                '<p class="text-blue-800">' +
+                '<strong>Importante:</strong> No suspenda el tratamiento por su cuenta. La adherencia al tratamiento completo es crucial para su efectividad.' +
+                '</p>' +
+                '</div>' +
+                '</section>' +
+
+                '<section class="bg-gray-50 rounded-lg p-6">' +
+                '<h3 class="text-2xl font-bold text-gray-800 mb-4">' +
+                '<i class="fas fa-phone-alt mr-2"></i>Contacto y soporte' +
+                '</h3>' +
+                '<div class="grid md:grid-cols-2 gap-6">' +
+                '<div class="bg-white rounded-lg p-4">' +
+                '<h4 class="font-semibold text-gray-800 mb-3">Contacto OncoTech:</h4>' +
+                '<ul class="space-y-2 text-gray-700">' +
+                '<li><i class="fas fa-phone mr-2 text-blue-600"></i><strong>Teléfono:</strong> (612) 129-7171</li>' +
+                '<li><i class="fas fa-clock mr-2 text-blue-600"></i><strong>Horario:</strong> Lunes a viernes de 9 am a 9 pm</li>' +
+                '<li><i class="fas fa-calendar-check mr-2 text-blue-600"></i><strong>Citas:</strong> Agende con anticipación</li>' +
+                '</ul>' +
+                '</div>' +
+                '<div class="bg-white rounded-lg p-4">' +
+                '<h4 class="font-semibold text-gray-800 mb-3">Recursos adicionales:</h4>' +
+                '<ul class="space-y-2 text-gray-700">' +
+                '<li><i class="fas fa-robot mr-2 text-blue-600"></i>' +
+                '<a href="https://chatgpt.com/g/g-677c9235d8d88191ba15f8e62a8593aa-el-paulo-virtual" target="_blank" class="text-blue-600 hover:underline">Asistente médico de OncoTech (IA)</a></li>' +
+                '<li><i class="fas fa-book mr-2 text-blue-600"></i>Guías educativas complementarias</li>' +
+                '<li><i class="fas fa-users mr-2 text-blue-600"></i>Grupos de apoyo disponibles</li>' +
+                '</ul>' +
+                '</div>' +
+                '</div>' +
+                '</section>' +
+
+                '<section class="bg-teal-50 rounded-lg p-6">' +
+                '<h3 class="text-2xl font-bold text-teal-800 mb-4">' +
+                '<i class="fas fa-book-open mr-2"></i>Referencias científicas' +
+                '</h3>' +
+                '<div class="space-y-3 text-sm text-gray-700">' +
+                '<ul class="space-y-2">' +
+                '<li><strong>ESMO Clinical Practice Guidelines:</strong> Early breast cancer treatment and follow-up (2024)</li>' +
+                '<li><strong>NCCN Guidelines:</strong> Breast Cancer v3.2024 - Systemic therapy recommendations</li>' +
+                '<li><strong>Cochrane Reviews:</strong> Aromatase inhibitors for treatment of early breast cancer (2023)</li>' +
+                '<li><strong>SABCS 2023:</strong> Long-term outcomes of endocrine therapy in premenopausal women</li>' +
+                '</ul>' +
+                '</div>' +
+                '<div class="mt-4 p-3 bg-white border border-teal-200 rounded">' +
+                '<h4 class="font-semibold text-teal-800 mb-2">Lecturas recomendadas:</h4>' +
+                '<ul class="space-y-1 text-sm text-gray-700">' +
+                '<li>• <a href="https://www.cancer.org/cancer/breast-cancer/treatment/hormone-therapy-for-breast-cancer.html" target="_blank" class="text-blue-600 hover:underline">American Cancer Society - Hormone Therapy</a></li>' +
+                '<li>• <a href="https://www.breastcancer.org/treatment/hormonal-therapy" target="_blank" class="text-blue-600 hover:underline">BreastCancer.org - Hormonal Therapy Guide</a></li>' +
+                '<li>• <a href="https://www.nccn.org/patients/guidelines/content/PDF/breast-patient.pdf" target="_blank" class="text-blue-600 hover:underline">NCCN Patient Guidelines</a></li>' +
+                '</ul>' +
+                '</div>' +
+                '</section>' +
+
+                '</div>' +
+                '</div>';
+        }
+
+        function createCompleteHTML(patientName, treatment) {
+            const content = createGuideContent(patientName, treatment);
+            return '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Guía de Tratamiento - ' + patientName + '</title><link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"><style>body { font-family: Arial, sans-serif; } .logo-container { max-width: 200px; height: auto; } .logo-container img { width: 100%; height: auto; object-fit: contain; }</style></head><body class="bg-gray-50 min-h-screen"><div class="p-8">' + content + '</div><footer class="bg-gray-800 text-white py-6 mt-12"><div class="max-w-6xl mx-auto px-4"><div class="text-center space-y-2"><p>&copy; 2025 OncoTech - Guías para el paciente que recibirá terapia endócrina v1.0</p><p class="text-sm text-gray-300">Publicado: 5 de agosto de 2025. Revisado por: Dr. Paulo Ceja</p><p class="text-sm"><i class="fas fa-phone mr-2"></i>Contacto: (612) 129-7171</p></div></div></footer></body></html>';
+        }
+
+        function backToGenerator() {
+            document.getElementById('guidePreview').classList.add('hidden');
+            document.getElementById('generatorSection').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function downloadHTML() {
+            const element = document.createElement('a');
+            const file = new Blob([generatedHTML], { type: 'text/html' });
+            element.href = URL.createObjectURL(file);
+            element.download = 'Guia_Tratamiento_' + currentPatientName.replace(/\s+/g, '_') + '.html';
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+            alert('¡Guía generada exitosamente!\n\nLa guía personalizada para ' + currentPatientName + ' se ha descargado.\n\nPuede entregarle este archivo HTML a su paciente.');
+        }
+
+        function shareWhatsApp() {
+            const message = 'Estimada ' + currentPatientName + ', adjunto encontrará su guía personalizada de tratamiento hormonal. Para consultas: OncoTech (612) 129-7171';
+            window.open('https://wa.me/?text=' + encodeURIComponent(message));
+        }
+
+        function shareEmail() {
+            const subject = 'Guía de Tratamiento Hormonal - ' + currentPatientName;
+            const body = 'Estimada ' + currentPatientName + ',\n\nAdjunto encontrará su guía personalizada de tratamiento hormonal.\n\nPara cualquier consulta, no dude en contactarnos:\nOncoTech - (612) 129-7171';
+            window.location.href = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        }
+      // Ejecutar al cargar la página
+window.addEventListener('load', fillFormFromURL);
+
+    </script>
+</body>
+</html>
